@@ -10,6 +10,9 @@
 // climate talks fail as Pope Leo XIV warns of the climate crisis. It is
 // 1024 by 1024 pixels and 285,770 bytes, under the 1 MiB cap, so the copy
 // is byte-identical on every run.
+// Determinism re-verified 2026-11-26 in the resume session: two local runs
+// (MAKEFUN_OUTPUT_DIR=outA and outB) produced byte-identical output,
+// sha256 c9a14b39… matching the committed entry.png.
 // Note: the file is a JPEG by content but must keep the name entry.png —
 // the competition names the output entry.png whatever its format, and the
 // judge tells PNG from JPEG by the first bytes, not the name. The copy is
