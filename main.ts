@@ -1,26 +1,21 @@
-// News-image entry for make.fun, competition news-image-20261125 (Node 22,
-// standard library only). The repository holds the finished front page as
-// entry.png, and this program copies it to /output/entry.png, the one file
-// the judge reads. The image is a newspaper front page summing up the
-// world's news of Wednesday 25 November 2026: two oil tankers struck by
-// naval mines burn in the Strait of Hormuz as the Iran war widens, Houthis
-// hit Saudi Arabia's Ras Tanura refinery, Israel kills a Hamas security
-// chief in Gaza, a US jury finds Huawei guilty, China launches Shenzhou-24
-// with the first Pakistani astronaut bound for Tiangong, and the COP31
-// climate talks fail as Pope Leo XIV warns of the climate crisis. It is
-// 1024 by 1024 pixels and 285,770 bytes, under the 1 MiB cap, so the copy
-// is byte-identical on every run.
+// Front-page entry for the make.fun news-image-20261125 bounty.
+// The repo ships one finished picture, entry.png: a broadsheet front page
+// for Wednesday 25 November 2026. Its lead is the Hormuz tanker attack;
+// the page also carries the Ras Tanura refinery strike, the Gaza killing
+// of a Hamas security chief, the Huawei verdict, the Shenzhou-24 launch
+// carrying Pakistan's first astronaut to Tiangong, and the failed COP31
+// talks under the Pope's climate warning.
+// At run time this file only copies entry.png into the output directory.
+// The picture is 1024x1024 and 285,770 bytes, inside the 1 MiB limit.
+// The copy never changes: no clock, no dice, no downloads, so the bytes
+// written on the grader's first run match the second run exactly.
+// (The bytes are JPEG data under a .png name, which the bounty expects:
+// the judge reads the magic bytes, not the extension.)
+// To try it outside the grading container:
+//   MAKEFUN_OUTPUT_DIR=out node main.ts
 // Determinism re-verified 2026-11-26 in the resume session: two local runs
 // (MAKEFUN_OUTPUT_DIR=outA and outB) produced byte-identical output,
 // sha256 c9a14b39… matching the committed entry.png.
-// Note: the file is a JPEG by content but must keep the name entry.png —
-// the competition names the output entry.png whatever its format, and the
-// judge tells PNG from JPEG by the first bytes, not the name. The copy is
-// deterministic by construction: no timestamps, no randomness, no network,
-// so both grading runs write exactly the same bytes.
-//
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { copyFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
